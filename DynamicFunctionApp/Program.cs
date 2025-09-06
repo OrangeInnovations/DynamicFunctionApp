@@ -1,16 +1,17 @@
 ﻿using DynamicFunctionApp;
 using DynamicFunctionApp.MiddleWares;
+using DynamicFunctionApp.Models;
+using Microsoft.ApplicationInsights.Extensibility;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Builder;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Microsoft.ApplicationInsights.Extensibility;
-using Microsoft.AspNetCore.Builder;
 
 //var builder = FunctionsApplication.CreateBuilder(args);
 
@@ -25,8 +26,8 @@ using Microsoft.AspNetCore.Builder;
 var host = new HostBuilder()
     .ConfigureAppConfiguration(config =>
     {
-        config.SetBasePath(Directory.GetCurrentDirectory());
-        config.AddJsonFile("appsettings.json", optional: true, reloadOnChange: true);
+        //config.SetBasePath(Directory.GetCurrentDirectory());
+        config.AddJsonFile("appsettings.json", optional: false, reloadOnChange: true);
         config.AddEnvironmentVariables(); // Azure settings or local.settings.json
     })
     .ConfigureFunctionsWebApplication(builder =>
@@ -41,40 +42,45 @@ var host = new HostBuilder()
         logging.AddApplicationInsights(); // 💡 App Insights logging
         logging.SetMinimumLevel(LogLevel.Information);
     })
-    .ConfigureWebHostDefaults(webBuilder =>
+    .ConfigureServices((context, services) =>
     {
-        webBuilder.ConfigureServices(services =>
-        {
-            services.Register();
-            services.AddSwaggerDocument();
-            //services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-            //            .AddJwtBearer(options =>
-            //            {
-            //                options.Authority = "https://login.microsoftonline.com/{tenantId}/v2.0";
-            //                options.Audience = "api://your-client-id";
-            //            });
-
-            //services.AddAuthorization();
-        });
-        webBuilder.Configure(app =>
-        {
-            app.UseStaticFiles(); // Serve swagger.yaml from wwwroot
-            app.UseRouting();
-
-            // Optional: Serve Swagger UI pointing to swagger.yaml
-            app.UseSwaggerUi(options =>
-            {
-                options.DocumentTitle = "";
-            });
-            app.UseOpenApi(options =>
-            {
-                options.Path = "/swagger/v1/swagger.json"; // Optional override
-            });
-
-        });
-        webBuilder.UseWebRoot("wwwroot");
-
+        services.Configure<MySettings>(context.Configuration.GetSection("MySettings"));
+        services.Register();
     })
+    //.ConfigureWebHostDefaults(webBuilder =>
+    //{
+    //    webBuilder.ConfigureServices(services =>
+    //    {
+    //        services.Register();
+    //        //services.AddSwaggerDocument();
+    //        //services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    //        //            .AddJwtBearer(options =>
+    //        //            {
+    //        //                options.Authority = "https://login.microsoftonline.com/{tenantId}/v2.0";
+    //        //                options.Audience = "api://your-client-id";
+    //        //            });
+
+    //        //services.AddAuthorization();
+    //    });
+    //    webBuilder.Configure(app =>
+    //    {
+    //        //app.UseStaticFiles(); // Serve swagger.yaml from wwwroot
+    //        //app.UseRouting();
+
+    //        //// Optional: Serve Swagger UI pointing to swagger.yaml
+    //        //app.UseSwaggerUi(options =>
+    //        //{
+    //        //    options.DocumentTitle = "";
+    //        //});
+    //        //app.UseOpenApi(options =>
+    //        //{
+    //        //    options.Path = "/swagger/v1/swagger.json"; // Optional override
+    //        //});
+
+    //    });
+    //    webBuilder.UseWebRoot("wwwroot");
+
+    //})
     .Build();
 
 host.Run();
