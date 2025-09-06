@@ -1,9 +1,12 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using DynamicFunctionApp.Models;
+using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Security.Claims;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace DynamicFunctionApp.Extentions
@@ -29,6 +32,21 @@ namespace DynamicFunctionApp.Extentions
             request.Body.Position = 0;
 
             return body;
+        }
+        
+        public static ClaimsPrincipal? GetClientPrincipal(this HttpRequest req)
+        {
+            if (!req.Headers.TryGetValue("X-MS-CLIENT-PRINCIPAL", out var header))
+                return null;
+
+            var encoded = header.First();
+            var decoded = Encoding.UTF8.GetString(Convert.FromBase64String(encoded));
+            var principalData = JsonSerializer.Deserialize<ClientPrincipalData>(decoded);
+
+            var claims = principalData?.Claims?
+                .Select(c => new Claim(c.Type, c.Value)) ?? Enumerable.Empty<Claim>();
+
+            return new ClaimsPrincipal(new ClaimsIdentity(claims, principalData?.AuthenticationType));
         }
     }
 }

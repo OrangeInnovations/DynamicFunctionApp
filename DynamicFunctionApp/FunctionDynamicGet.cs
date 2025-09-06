@@ -24,8 +24,7 @@ public class FunctionDynamicGet
 
     [Function("DynamicGet")]
     public async Task<IActionResult> DynamicGet(
-    [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "{*path}")] HttpRequest req,
-    string path)
+    [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "{*path}")] HttpRequest req, string path)
     {
         _logger.LogInformation($"Route: {path}");
 

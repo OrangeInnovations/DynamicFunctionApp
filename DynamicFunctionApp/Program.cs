@@ -57,40 +57,7 @@ var host = new HostBuilder()
 
         //services.AddAuthorization();
     })
-    //.ConfigureWebHostDefaults(webBuilder =>
-    //{
-    //    webBuilder.ConfigureServices(services =>
-    //    {
-    //        services.Register();
-    //        //services.AddSwaggerDocument();
-    //        //services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    //        //            .AddJwtBearer(options =>
-    //        //            {
-    //        //                options.Authority = "https://login.microsoftonline.com/{tenantId}/v2.0";
-    //        //                options.Audience = "api://your-client-id";
-    //        //            });
-
-    //        //services.AddAuthorization();
-    //    });
-    //    webBuilder.Configure(app =>
-    //    {
-    //        //app.UseStaticFiles(); // Serve swagger.yaml from wwwroot
-    //        //app.UseRouting();
-
-    //        //// Optional: Serve Swagger UI pointing to swagger.yaml
-    //        //app.UseSwaggerUi(options =>
-    //        //{
-    //        //    options.DocumentTitle = "";
-    //        //});
-    //        //app.UseOpenApi(options =>
-    //        //{
-    //        //    options.Path = "/swagger/v1/swagger.json"; // Optional override
-    //        //});
-
-    //    });
-    //    webBuilder.UseWebRoot("wwwroot");
-
-    //})
+    
     .Build();
 
 host.Run();
