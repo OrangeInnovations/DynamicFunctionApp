@@ -46,6 +46,16 @@ var host = new HostBuilder()
     {
         services.Configure<MySettings>(context.Configuration.GetSection("MySettings"));
         services.Register();
+
+        //
+        //services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+        //                    .AddJwtBearer(options =>
+        //                    {
+        //                        options.Authority = "https://login.microsoftonline.com/{tenantId}/v2.0";
+        //                        options.Audience = "api://your-client-id";
+        //                    });
+
+        //services.AddAuthorization();
     })
     //.ConfigureWebHostDefaults(webBuilder =>
     //{
