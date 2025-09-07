@@ -1,4 +1,5 @@
-﻿using DynamicFunctionApp.Services;
+﻿using DynamicFunctionApp.MiddleWares;
+using DynamicFunctionApp.Services;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -14,6 +15,7 @@ namespace DynamicFunctionApp
         {
             services.AddScoped<IMetaService, MetaService>();
             services.AddScoped<ICategoryDataService, SqlCategoryDataService>();
+            services.AddSingleton<OpenApiGenerator>();
 
             return services;
         }

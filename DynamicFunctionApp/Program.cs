@@ -34,6 +34,7 @@ var host = new HostBuilder()
     {
         builder.UseMiddleware<RequestLoggingMiddleware>();
         builder.UseMiddleware<ExceptionHandlingMiddleware>();
+        builder.UseMiddleware<SwaggerMiddleware>();
     })
     .ConfigureLogging(logging =>
     {
