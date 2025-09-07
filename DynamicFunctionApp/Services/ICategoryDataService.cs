@@ -1,10 +1,11 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using DynamicFunctionApp.Models;
+using Microsoft.AspNetCore.Http;
 
 namespace DynamicFunctionApp.Services
 {
     public interface ICategoryDataService
     {
         string Category {  get; }
-        dynamic QueryDataService(HttpRequest req);
+        Task<dynamic> QueryDataService(HttpRequest req,MetaData metaData);
     }
 }

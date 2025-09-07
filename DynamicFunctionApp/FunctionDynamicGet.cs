@@ -1,10 +1,10 @@
 using DynamicFunctionApp.Extentions;
+using DynamicFunctionApp.Models;
 using DynamicFunctionApp.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Extensions.Logging;
-using Newtonsoft.Json;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace DynamicFunctionApp;
@@ -32,27 +32,27 @@ public class FunctionDynamicGet
 
         string lowerPath = path.ToLower();
 
-        string category = _metaService.GetCategoryByPath(lowerPath);
-        if (string.IsNullOrWhiteSpace(category))
+        MetaData metaData = _metaService.GetMetaDataByPath(lowerPath);
+        if (metaData == null)
         {
             return new NotFoundResult();
         }
 
-        ICategoryDataService dataService = FindDataService(category);
+        ICategoryDataService dataService = FindDataService(metaData.DataCategory);
         if (dataService == null)
         {
             return new NotFoundResult();
         }
 
 
-        dynamic result = dataService.QueryDataService(req);
+        dynamic result = await dataService.QueryDataService(req, metaData);
         if (result == null)
         {
             return new NotFoundResult();
         }
 
-        string json = JsonConvert.SerializeObject(result);
-        return new OkObjectResult(json);
+        
+        return new OkObjectResult(result);
     }
 
     private async Task LoggingRequest(HttpRequest req)

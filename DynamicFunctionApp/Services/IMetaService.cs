@@ -1,7 +1,8 @@
 ﻿namespace DynamicFunctionApp.Services
 {
+    using DynamicFunctionApp.Models;
     public interface IMetaService
     {
-        string GetCategoryByPath(string path);
+        MetaData GetMetaDataByPath(string path);
     }
 }

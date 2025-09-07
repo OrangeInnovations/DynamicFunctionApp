@@ -3,25 +3,36 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DynamicFunctionApp.Models;
 
 namespace DynamicFunctionApp.Services
 {
     public class MetaService: IMetaService
     {
-        public string GetCategoryByPath(string path)
+        public MetaData GetMetaDataByPath(string path)
         {
             if (string.IsNullOrEmpty(path))
             {
-                return string.Empty;
+                return null;
             }
 
             //use path as key to search database or other data source
             if (path.ToLower().StartsWith("employees"))
             {
-                return "sql";
+                return new MetaData() 
+                {
+                    DataCategory = "Sql",
+                    ConnectionId = "HRSQLDB",
+                    
+                    ParameterNameType = new Dictionary<string, string>
+                    {
+                        {"sqlQuery", "string" },
+                        { "dept" ,"string" }
+                    }
+                };
             }
 
-            return string.Empty;
+            return null;
         }
     }
 }
