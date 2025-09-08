@@ -22,7 +22,7 @@ namespace DynamicFunctionApp.Repositories
             IDictionary<string, object> keyValuePairs = new ExpandoObject();
             keyValuePairs["name"] = "test name";
             keyValuePairs["dept"] = parameters.FirstOrDefault().Value;
-
+            keyValuePairs["sqlQuery"] = sql;
             results.Add((ExpandoObject)keyValuePairs);
 
             return results;
