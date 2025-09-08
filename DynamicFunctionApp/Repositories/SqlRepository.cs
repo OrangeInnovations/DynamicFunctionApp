@@ -33,6 +33,7 @@ namespace DynamicFunctionApp.Repositories
             //using (SqlCommand cmd = new SqlCommand(sql, conn))
             //{
             //    conn.Open();
+            //    AddCmdParameters(cmd.Parameters, parameters);
             //    using (SqlDataReader reader = cmd.ExecuteReader())
             //    {
             //        while (reader.Read())
@@ -49,6 +50,16 @@ namespace DynamicFunctionApp.Repositories
             //}
 
             //return results;
+        }
+
+        private void AddCmdParameters(SqlParameterCollection collection, IDictionary<string, object> parameters)
+        {
+            foreach (var param in parameters)
+            {
+                // Handles nulls correctly
+                collection.AddWithValue(param.Key, param.Value ?? DBNull.Value);
+            }
+           
         }
     }
 
