@@ -1,7 +1,9 @@
 ﻿using DynamicFunctionApp.Extentions;
 using DynamicFunctionApp.Models;
+using DynamicFunctionApp.Repositories;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
+using System.Dynamic;
 using System.Text.Json;
 using JsonSerializer = System.Text.Json.JsonSerializer;
 
@@ -10,10 +12,12 @@ namespace DynamicFunctionApp.Services
     public class SqlCategoryDataService : ICategoryDataService
     {
         private readonly ILogger<SqlCategoryDataService> logger;
+        private readonly ISqlRepository sqlRepository;
 
-        public SqlCategoryDataService(ILogger<SqlCategoryDataService> logger)
+        public SqlCategoryDataService(ILogger<SqlCategoryDataService> logger, ISqlRepository sqlRepository)
         {
             this.logger = logger;
+            this.sqlRepository = sqlRepository;
         }
 
         public string Category => "Sql";
@@ -25,12 +29,21 @@ namespace DynamicFunctionApp.Services
             (string sql, IDictionary<string, object> parameters) data = await GetParameters(req, metaData);
             logger.LogInformation($"sql = {data.sql}");
 
-            dynamic result = new
+            List<ExpandoObject> results = await sqlRepository.RunSqlQueryWithResult(metaData, data.sql, data.parameters);
+            
+            if (!results.Any())
             {
-                name="test name",
-                dept = data.parameters.FirstOrDefault().Value
-            };
-            return result; //$"Hellow Employee from {data.parameters.FirstOrDefault().Value}";
+                return "";
+            }
+            else if (results.Count == 1)
+            {
+                var result = results.First();
+                return result;
+            }
+            else 
+            {
+                return results;
+            }
         }
 
         async Task<(string sql, IDictionary<string, object> parameters)>  GetParameters(HttpRequest req, MetaData metaData)

@@ -28,7 +28,7 @@ public class FunctionDynamicGet
     {
         _logger.LogInformation($"Route: {path}");
 
-        await LoggingRequest(req);
+        //await LoggingRequest(req);
 
         string lowerPath = path.ToLower();
 
@@ -44,13 +44,11 @@ public class FunctionDynamicGet
             return new NotFoundResult();
         }
 
-
         dynamic result = await dataService.QueryDataService(req, metaData);
         if (result == null)
         {
             return new NotFoundResult();
         }
-
         
         return new OkObjectResult(result);
     }

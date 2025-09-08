@@ -45,8 +45,8 @@ var host = new HostBuilder()
     })
     .ConfigureServices((context, services) =>
     {
-        services.Configure<MySettings>(context.Configuration.GetSection("MySettings"));
-        services.Register();
+        
+        services.Register(context.Configuration);
 
         //
         //services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
