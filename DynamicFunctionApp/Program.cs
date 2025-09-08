@@ -44,11 +44,9 @@ var host = new HostBuilder()
         logging.SetMinimumLevel(LogLevel.Information);
     })
     .ConfigureServices((context, services) =>
-    {
-        
+    { 
         services.Register(context.Configuration);
 
-        //
         //services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         //                    .AddJwtBearer(options =>
         //                    {
@@ -58,7 +56,6 @@ var host = new HostBuilder()
 
         //services.AddAuthorization();
     })
-    
     .Build();
 
 host.Run();
