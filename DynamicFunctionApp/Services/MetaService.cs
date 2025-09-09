@@ -19,11 +19,30 @@ namespace DynamicFunctionApp.Services
             //use path as key to search database or other data source
             if (path.ToLower().StartsWith("employees"))
             {
-                return new MetaData() 
+                return new MetaData()
                 {
+                    Id = 1,
+                    EndPoint = "employees",
                     DataCategory = "Sql",
                     ConnectionId = "HRSQLDB",
-                    
+
+                    ParameterNameType = new Dictionary<string, string>
+                    {
+                        {"sqlQuery", "string" },
+                        { "dept" ,"string" }
+                    }
+                };
+            }
+
+            if (path.ToLower().StartsWith("depts"))
+            {
+                return new MetaData()
+                {
+                    Id = 2,
+                    EndPoint ="depts",
+                    DataCategory = "Sql",
+                    ConnectionId = "HRSQLDB",
+
                     ParameterNameType = new Dictionary<string, string>
                     {
                         {"sqlQuery", "string" },
