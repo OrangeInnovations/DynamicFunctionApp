@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static DynamicFunctionApp.Infrastructure.MetaDataTypeConfiguration;
 
 namespace DynamicFunctionApp.Infrastructure
 {
@@ -13,6 +14,7 @@ namespace DynamicFunctionApp.Infrastructure
         public const string DEFAULT_SCHEMA = "metainfo";
 
         public DbSet<MetaData> MetaDataSet { get; set; }
+        public DbSet<ParamterMeta> ParamterMetaSet { get; set; }
 
         public MetaDbContext(DbContextOptions<MetaDbContext> options) : base(options)
         {
@@ -24,49 +26,7 @@ namespace DynamicFunctionApp.Infrastructure
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.ApplyConfiguration<MetaData>(new MetaDataTypeConfiguration());
-            //modelBuilder.Entity<MetaData>()
-        }
-    }
-    public class MetaSeeder
-    {
-        private readonly MetaDbContext metaDbContext;
-
-        public MetaSeeder(MetaDbContext metaDbContext)
-        {
-            this.metaDbContext = metaDbContext;
-        }
-        public async Task Seed()
-        {
-            if(!metaDbContext.MetaDataSet.Any())
-            {
-                MetaData employeesMeta = new MetaData()
-                {
-                    Id = 1,
-                    EndPoint = "employees",
-                    DataCategory = "Sql",
-                    ConnectionId = "HRSQLDB",
-                    Query= "SELECT EmpId, Name, Department FROM dob.Employees WHERE Department = @dept",
-
-                    ParameterNameType = new Dictionary<string, string>
-                    {
-                        { "dept" ,"string" }
-                    }
-                };
-
-                MetaData DeptsMeta = new MetaData()
-                {
-                    Id = 1,
-                    EndPoint = "Depts",
-                    DataCategory = "Sql",
-                    ConnectionId = "HRSQLDB",
-                    Query = "SELECT DeptId, Name FROM dob.Departments WHERE DeptId = @deptId",
-
-                    ParameterNameType = new Dictionary<string, string>
-                    {
-                        { "deptId" ,"int" }
-                    }
-                };
-            }
+            modelBuilder.ApplyConfiguration<ParamterMeta>(new ParamterMetaTypeConfiguration());
         }
     }
 }

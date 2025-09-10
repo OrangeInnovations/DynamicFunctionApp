@@ -8,7 +8,7 @@ namespace DynamicFunctionApp.Models
 {
     public class MetaData
     {
-        public required int Id { get; set; }
+        public  int Id { get; set; }
         public required string EndPoint { get; set; }
         public required string DataCategory { get; set; }
         public string? ConnectionId { get; set; }
@@ -16,6 +16,15 @@ namespace DynamicFunctionApp.Models
         public string? ContainerName { get; set; }
 
         public string? Query { get; set; }
-        public Dictionary<string, string>? ParameterNameType { get; set; }
+        public List<ParamterMeta> ParamterMetaList { get; set; }
+    }
+
+    public class ParamterMeta
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public string TypeName { get; set; }
+        public int MetaId { get; set; }
+        public MetaData MetaData { get; set; }
     }
 }

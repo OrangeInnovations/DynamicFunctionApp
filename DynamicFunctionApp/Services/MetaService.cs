@@ -26,30 +26,14 @@ namespace DynamicFunctionApp.Services
                     DataCategory = "Sql",
                     ConnectionId = "HRSQLDB",
 
-                    ParameterNameType = new Dictionary<string, string>
+                    ParamterMetaList = new  List<ParamterMeta>()
                     {
-                        {"sqlQuery", "string" },
-                        { "dept" ,"string" }
+                        new ParamterMeta() { Name = "dept", TypeName = "string" }
                     }
                 };
             }
 
-            if (path.ToLower().StartsWith("depts"))
-            {
-                return new MetaData()
-                {
-                    Id = 2,
-                    EndPoint ="depts",
-                    DataCategory = "Sql",
-                    ConnectionId = "HRSQLDB",
-
-                    ParameterNameType = new Dictionary<string, string>
-                    {
-                        {"sqlQuery", "string" },
-                        { "dept" ,"string" }
-                    }
-                };
-            }
+            
 
             return null;
         }

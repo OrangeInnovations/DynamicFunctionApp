@@ -20,8 +20,9 @@ namespace DynamicFunctionApp
         {
             services.Configure<MySettings>(configuration.GetSection("MySettings"));
             services.AddDbContext<MetaDbContext>(options =>
-                options.UseSqlServer(configuration.GetConnectionString("MetaDBConnection"))); 
+                options.UseSqlServer(configuration.GetConnectionString("MetaDBConnection")));
 
+            services.AddScoped<MetaSeeder>();
 
             services.AddScoped<IMetaService, MetaService>();
             services.AddScoped<ICategoryDataService, SqlCategoryDataService>();

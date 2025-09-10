@@ -1,17 +1,21 @@
 ﻿using DynamicFunctionApp;
+using DynamicFunctionApp.Infrastructure;
 using DynamicFunctionApp.MiddleWares;
 using DynamicFunctionApp.Models;
+using Google.Protobuf.WellKnownTypes;
 using Microsoft.ApplicationInsights.Extensibility;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Builder;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using System;
 
 //var builder = FunctionsApplication.CreateBuilder(args);
 
@@ -44,7 +48,7 @@ var host = new HostBuilder()
         logging.SetMinimumLevel(LogLevel.Information);
     })
     .ConfigureServices((context, services) =>
-    { 
+    {
         services.Register(context.Configuration);
 
         //services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -57,5 +61,15 @@ var host = new HostBuilder()
         //services.AddAuthorization();
     })
     .Build();
+
+using (var scope = host.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<MetaDbContext>();
+    //dbContext.Database.Migrate(); // Apply migrations
+    var metaSeed = scope.ServiceProvider.GetRequiredService<MetaSeeder>();
+
+    metaSeed.Seed().GetAwaiter().GetResult();
+
+}
 
 host.Run();
