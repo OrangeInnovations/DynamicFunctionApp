@@ -24,7 +24,7 @@ namespace DynamicFunctionApp.Services
                 return null;
             }
 
-            var meta = metaDbContext.MetaDataSet.Include(o => o.ParamterMetaList).FirstOrDefault(c=>string.Equals(c.EndPoint,path, StringComparison.OrdinalIgnoreCase));
+            var meta = metaDbContext.MetaDataSet.Include(o => o.ParamterMetaList).FirstOrDefault(c=> c.EndPoint.ToLower() == path.ToLower());
 
             return meta;
         }

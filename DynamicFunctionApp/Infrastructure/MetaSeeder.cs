@@ -22,7 +22,8 @@ namespace DynamicFunctionApp.Infrastructure
                     EndPoint = "employees",
                     DataCategory = "Sql",
                     ConnectionId = "HRSQLDB",
-                    Query = "SELECT EmpId, Name, Department FROM dob.Employees WHERE Department = @dept",
+                    //Query = "SELECT EmpId, Name, Department FROM dbo.Employees WHERE Department = @dept",
+                    Query = "SELECT e.EmpId, e.Name, d.DeptName from dbo.Employees as e JOIN dbo.Departments AS d ON e.DepartmentId = d.Id where d.DeptName = @dept",
                     ParamterMetaList = new List<ParamterMeta>()
                     {
                         new ParamterMeta(){Name ="dept", TypeName="string"}
@@ -35,7 +36,8 @@ namespace DynamicFunctionApp.Infrastructure
                     EndPoint = "Depts",
                     DataCategory = "Sql",
                     ConnectionId = "HRSQLDB",
-                    Query = "SELECT DeptId, Name FROM dob.Departments WHERE DeptId = @deptId",
+                    //Query = "SELECT DeptId, Name FROM dbo.Departments WHERE DeptId = @deptId",
+                    Query = "SELECT Id, DeptName FROM dbo.Departments WHERE Id = @deptId",
 
                     ParamterMetaList = new List<ParamterMeta>()
                     {

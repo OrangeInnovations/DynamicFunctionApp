@@ -29,7 +29,7 @@ namespace DynamicFunctionApp.Services
             (string sql, IDictionary<string, object> parameters) data = await GetParameters(req, metaData);
             logger.LogInformation($"sql = {data.sql}");
 
-            List<ExpandoObject> results = await sqlRepository.RunSqlQueryWithResult(metaData, data.sql, data.parameters);
+            List<ExpandoObject> results = await sqlRepository.RunSqlQueryWithResult(metaData, metaData.Query, data.parameters);
             
             if (!results.Any())
             {

@@ -20,7 +20,7 @@ namespace DynamicFunctionApp.Infrastructure
             builder.Property(b => b.ConnectionId).HasMaxLength(256);
             builder.Property(b => b.ContainerName).HasMaxLength(128);
 
-            builder.Property(b => b.Query).HasMaxLength(100);
+            builder.Property(b => b.Query).HasMaxLength(8192);
 
             builder.HasIndex(u => u.EndPoint).IsUnique();
 
