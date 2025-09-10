@@ -7,6 +7,8 @@ namespace DynamicFunctionApp.DemoData
     {
         public void Configure(EntityTypeBuilder<Employee> builder)
         {
+            builder.ToTable("Employees");
+
             builder.HasKey(c => c.EmpId);
             builder.Property(o => o.EmpId).ValueGeneratedOnAdd();
 

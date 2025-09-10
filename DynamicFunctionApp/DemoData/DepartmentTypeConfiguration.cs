@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using DynamicFunctionApp.Infrastructure;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace DynamicFunctionApp.DemoData
@@ -7,6 +8,8 @@ namespace DynamicFunctionApp.DemoData
     {
         public void Configure(EntityTypeBuilder<Department> builder)
         {
+            builder.ToTable("Department");
+
             builder.HasKey(c => c.Id);
             builder.Property(o => o.Id).ValueGeneratedOnAdd();
 

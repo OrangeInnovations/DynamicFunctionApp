@@ -1,4 +1,5 @@
-﻿using DynamicFunctionApp.Infrastructure;
+﻿using DynamicFunctionApp.DemoData;
+using DynamicFunctionApp.Infrastructure;
 using DynamicFunctionApp.MiddleWares;
 using DynamicFunctionApp.Models;
 using DynamicFunctionApp.Repositories;
@@ -28,6 +29,12 @@ namespace DynamicFunctionApp
             services.AddScoped<ICategoryDataService, SqlCategoryDataService>();
             services.AddSingleton<OpenApiGenerator>();
             services.AddScoped<ISqlRepository, SqlRepository>();
+
+            //demo data
+            services.AddDbContext<DemoDbContext>(options =>
+                options.UseSqlServer(configuration.GetConnectionString("DemoDBConnection")));
+
+            services.AddScoped<DemoSeeder>();
 
             return services;
         }

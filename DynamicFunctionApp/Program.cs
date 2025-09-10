@@ -1,4 +1,5 @@
 ﻿using DynamicFunctionApp;
+using DynamicFunctionApp.DemoData;
 using DynamicFunctionApp.Infrastructure;
 using DynamicFunctionApp.MiddleWares;
 using DynamicFunctionApp.Models;
@@ -66,10 +67,15 @@ using (var scope = host.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<MetaDbContext>();
     //dbContext.Database.Migrate(); // Apply migrations
-    var metaSeed = scope.ServiceProvider.GetRequiredService<MetaSeeder>();
+    var metaSeeder = scope.ServiceProvider.GetRequiredService<MetaSeeder>();
 
-    metaSeed.Seed().GetAwaiter().GetResult();
+    metaSeeder.Seed().GetAwaiter().GetResult();
 
+    var demoDbContext = scope.ServiceProvider.GetRequiredService<DemoDbContext>();
+
+    var demoSeeder = scope.ServiceProvider.GetRequiredService<DemoSeeder>();
+
+    demoSeeder.Seed().GetAwaiter().GetResult();
 }
 
 host.Run();
