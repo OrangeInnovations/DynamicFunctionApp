@@ -51,7 +51,7 @@ namespace DynamicFunctionApp.Services
             string sql = string.Empty;
             IDictionary<string, object> parameters = new Dictionary<string, object>();
 
-            sql = req.Query["sqlQuery"];
+            sql = metaData.Query;// req.Query["sqlQuery"];
 
             string json = await req.ReadRequestBodyAsString();
 

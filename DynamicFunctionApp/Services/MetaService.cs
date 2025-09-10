@@ -1,14 +1,22 @@
-﻿using System;
+﻿using DynamicFunctionApp.Infrastructure;
+using DynamicFunctionApp.Models;
+using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using DynamicFunctionApp.Models;
 
 namespace DynamicFunctionApp.Services
 {
     public class MetaService: IMetaService
     {
+        private readonly MetaDbContext metaDbContext;
+
+        public MetaService(MetaDbContext metaDbContext)
+        {
+            this.metaDbContext = metaDbContext;
+        }
         public MetaData GetMetaDataByPath(string path)
         {
             if (string.IsNullOrEmpty(path))
@@ -16,26 +24,9 @@ namespace DynamicFunctionApp.Services
                 return null;
             }
 
-            //use path as key to search database or other data source
-            if (path.ToLower().StartsWith("employees"))
-            {
-                return new MetaData()
-                {
-                    Id = 1,
-                    EndPoint = "employees",
-                    DataCategory = "Sql",
-                    ConnectionId = "HRSQLDB",
+            var meta = metaDbContext.MetaDataSet.Include(o => o.ParamterMetaList).FirstOrDefault(c=>string.Equals(c.EndPoint,path, StringComparison.OrdinalIgnoreCase));
 
-                    ParamterMetaList = new  List<ParamterMeta>()
-                    {
-                        new ParamterMeta() { Name = "dept", TypeName = "string" }
-                    }
-                };
-            }
-
-            
-
-            return null;
+            return meta;
         }
     }
 }
