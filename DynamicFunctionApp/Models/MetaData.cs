@@ -16,6 +16,7 @@ namespace DynamicFunctionApp.Models
         public string? ContainerName { get; set; }
 
         public string? Query { get; set; }
+        public string? QueryType { get; set; }
         public List<ParamterMeta> ParamterMetaList { get; set; }
     }
 

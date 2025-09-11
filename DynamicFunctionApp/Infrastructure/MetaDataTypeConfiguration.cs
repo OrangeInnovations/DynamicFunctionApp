@@ -21,6 +21,7 @@ namespace DynamicFunctionApp.Infrastructure
             builder.Property(b => b.ContainerName).HasMaxLength(128);
 
             builder.Property(b => b.Query).HasMaxLength(8192);
+            builder.Property(b=>b.QueryType).HasMaxLength(32);
 
             builder.HasIndex(u => u.EndPoint).IsUnique();
 

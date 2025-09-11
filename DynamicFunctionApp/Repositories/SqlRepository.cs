@@ -4,6 +4,7 @@ using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using System;
+using System.Data;
 using System.Dynamic;
 using System.Text.Json;
 
@@ -40,6 +41,11 @@ namespace DynamicFunctionApp.Repositories
                 using (SqlCommand cmd = new SqlCommand(sql, conn))
                 {
                     conn.Open();
+                    if (!string.IsNullOrWhiteSpace(metaData.QueryType) && (metaData.QueryType.ToLower() == "StoredProcedure".ToLower()))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                    }
+
                     AddCmdParameters(cmd.Parameters, parameters, metaData);
                     using (SqlDataReader reader = cmd.ExecuteReader())
                     {
@@ -55,13 +61,14 @@ namespace DynamicFunctionApp.Repositories
                         }
                     }
                 }
+
             }
             catch (Exception e)
             {
 
                 throw;
             }
-            
+
 
             return results;
         }
@@ -70,16 +77,16 @@ namespace DynamicFunctionApp.Repositories
         {
             foreach (var param in parameters)
             {
-                if(metaData.ParamterMetaList.Any() && metaData.ParamterMetaList.Any(c=> string.Equals( c.Name,param.Key, StringComparison.OrdinalIgnoreCase)))
+                if (metaData.ParamterMetaList.Any() && metaData.ParamterMetaList.Any(c => string.Equals(c.Name, param.Key, StringComparison.OrdinalIgnoreCase)))
                 {
                     object value = param.Value.GetObject();
 
                     // Handles nulls correctly
                     collection.AddWithValue("@" + param.Key, value ?? DBNull.Value);
                 }
-                
+
             }
-           
+
         }
     }
 

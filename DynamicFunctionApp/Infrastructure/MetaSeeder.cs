@@ -24,6 +24,7 @@ namespace DynamicFunctionApp.Infrastructure
                     ConnectionId = "HRSQLDB",
                     //Query = "SELECT EmpId, Name, Department FROM dbo.Employees WHERE Department = @dept",
                     Query = "SELECT e.EmpId, e.Name, d.DeptName from dbo.Employees as e JOIN dbo.Departments AS d ON e.DepartmentId = d.Id where d.DeptName = @dept",
+                    QueryType ="inline",
                     ParamterMetaList = new List<ParamterMeta>()
                     {
                         new ParamterMeta(){Name ="dept", TypeName="string"}
@@ -38,7 +39,7 @@ namespace DynamicFunctionApp.Infrastructure
                     ConnectionId = "HRSQLDB",
                     //Query = "SELECT DeptId, Name FROM dbo.Departments WHERE DeptId = @deptId",
                     Query = "SELECT Id, DeptName FROM dbo.Departments WHERE Id = @deptId",
-
+                    QueryType = "inline",
                     ParamterMetaList = new List<ParamterMeta>()
                     {
                         new ParamterMeta(){Name ="deptId", TypeName="int"}
