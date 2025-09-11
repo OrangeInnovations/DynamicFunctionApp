@@ -26,7 +26,7 @@ namespace DynamicFunctionApp.Services
 
         public async Task<dynamic> QueryDataService(HttpRequest req, MetaData metaData)
         {
-            (string sql, IDictionary<string, object> parameters) data = await GetParameters(req, metaData);
+            (string sql, IDictionary<string, JsonElement> parameters) data = await GetParameters(req, metaData);
             logger.LogInformation($"sql = {data.sql}");
 
             List<ExpandoObject> results = await sqlRepository.RunSqlQueryWithResult(metaData, metaData.Query, data.parameters);
@@ -46,10 +46,10 @@ namespace DynamicFunctionApp.Services
             }
         }
 
-        async Task<(string sql, IDictionary<string, object> parameters)>  GetParameters(HttpRequest req, MetaData metaData)
+        async Task<(string sql, IDictionary<string, JsonElement> parameters)>  GetParameters(HttpRequest req, MetaData metaData)
         {
             string sql = string.Empty;
-            IDictionary<string, object> parameters = new Dictionary<string, object>();
+            IDictionary<string, JsonElement> parameters = new Dictionary<string, JsonElement>();
 
             sql = metaData.Query;// req.Query["sqlQuery"];
 
@@ -63,15 +63,10 @@ namespace DynamicFunctionApp.Services
                 };
                 try
                 {
-                    Dictionary<string, object> result = JsonSerializer.Deserialize<Dictionary<string, object>>(json, options);
+                    Dictionary<string, JsonElement> result = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(json, options);
                     if (result != null)
                     {
                         parameters = result;
-                        if (string.IsNullOrWhiteSpace(sql) && parameters.ContainsKey("sqlQuery"))
-                        {
-                            sql = parameters["sqlQuery"].ToString() ;
-                            parameters.Remove("sqlQuery");
-                        }
                     }
                 }
                 catch (Exception e)

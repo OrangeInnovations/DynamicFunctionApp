@@ -1,9 +1,11 @@
-﻿using DynamicFunctionApp.Models;
+﻿using DynamicFunctionApp.Extentions;
+using DynamicFunctionApp.Models;
+using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using System;
-using Microsoft.Data.SqlClient;
 using System.Dynamic;
-using Microsoft.Extensions.Configuration;
+using System.Text.Json;
 
 namespace DynamicFunctionApp.Repositories
 {
@@ -18,7 +20,7 @@ namespace DynamicFunctionApp.Repositories
             this.configuration = configuration;
         }
 
-        public async Task<List<ExpandoObject>> RunSqlQueryWithResult(MetaData metaData, string sql, IDictionary<string, object> parameters)
+        public async Task<List<ExpandoObject>> RunSqlQueryWithResult(MetaData metaData, string sql, IDictionary<string, JsonElement> parameters)
         {
             var results = new List<ExpandoObject>();
 
@@ -64,14 +66,16 @@ namespace DynamicFunctionApp.Repositories
             return results;
         }
 
-        private void AddCmdParameters(SqlParameterCollection collection, IDictionary<string, object> parameters, MetaData metaData)
+        private void AddCmdParameters(SqlParameterCollection collection, IDictionary<string, JsonElement> parameters, MetaData metaData)
         {
             foreach (var param in parameters)
             {
                 if(metaData.ParamterMetaList.Any() && metaData.ParamterMetaList.Any(c=> string.Equals( c.Name,param.Key, StringComparison.OrdinalIgnoreCase)))
                 {
+                    object value = param.Value.GetObject();
+
                     // Handles nulls correctly
-                    collection.AddWithValue(param.Key, param.Value );
+                    collection.AddWithValue("@" + param.Key, value ?? DBNull.Value);
                 }
                 
             }
