@@ -18,16 +18,6 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System;
 
-//var builder = FunctionsApplication.CreateBuilder(args);
-
-//builder.ConfigureFunctionsWebApplication();
-
-//builder.Services
-//    .AddApplicationInsightsTelemetryWorkerService()
-//    .ConfigureFunctionsApplicationInsights();
-
-//builder.Build().Run();
-
 var host = new HostBuilder()
     .ConfigureAppConfiguration(config =>
     {
@@ -47,9 +37,15 @@ var host = new HostBuilder()
         logging.AddConsole(); // Optional: log to console for local
         logging.AddApplicationInsights(); // 💡 App Insights logging
         logging.SetMinimumLevel(LogLevel.Information);
+        logging.AddJsonConsole(options =>
+        {
+            options.IncludeScopes = true;
+            options.UseUtcTimestamp = true;
+        });
     })
     .ConfigureServices((context, services) =>
     {
+        //services.AddApplicationInsightsTelemetryWorkerService();
         services.Register(context.Configuration);
 
         //services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
