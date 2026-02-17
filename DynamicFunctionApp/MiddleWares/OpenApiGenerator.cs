@@ -19,7 +19,7 @@
                 {
                     ["/api/{*path}"] = new OpenApiPathItem
                     {
-                        Operations  = new ()
+                        Operations = new()
                         {
                             [HttpMethod.Get] = new OpenApiOperation
                             {
@@ -29,22 +29,22 @@
                                     ["200"] = new OpenApiResponse
                                     {
                                         Description = "OK",
-                                        Content = new Dictionary<string, OpenApiMediaType>
+                                        Content = new Dictionary<string, IOpenApiMediaType>
                                         {
-                                             ["application/json"] = new OpenApiMediaType
-                                             {
-                                                  Schema = new OpenApiSchema
-                                                  {
-                                                      Type = JsonSchemaType.String
-                                                  }
-                                             }
+                                            ["application/json"] = new OpenApiMediaType
+                                            {
+                                                Schema = new OpenApiSchema
+                                                {
+                                                    Type = JsonSchemaType.String
+                                                }
+                                            }
                                         }
                                     }
                                 }
                             }
                         }
                     }
-                    
+
                 }
             };
 
