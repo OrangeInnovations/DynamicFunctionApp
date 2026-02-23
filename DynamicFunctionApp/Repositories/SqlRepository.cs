@@ -1,5 +1,6 @@
 ﻿using DynamicFunctionApp.Extentions;
 using DynamicFunctionApp.Models;
+using DynamicFunctionApp.Services;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
@@ -14,11 +15,13 @@ namespace DynamicFunctionApp.Repositories
     {
         private readonly ILogger<SqlRepository> logger;
         private readonly IConfiguration configuration;
+        private readonly IConnectionService connectionService;
 
-        public SqlRepository(ILogger<SqlRepository> logger, IConfiguration configuration)
+        public SqlRepository(ILogger<SqlRepository> logger, IConfiguration configuration, IConnectionService connectionService)
         {
             this.logger = logger;
             this.configuration = configuration;
+            this.connectionService = connectionService;
         }
 
         public async Task<List<ExpandoObject>> RunSqlQueryWithResult(MetaData metaData, string sql, IDictionary<string, JsonElement> parameters)
@@ -34,7 +37,7 @@ namespace DynamicFunctionApp.Repositories
             //return results;
 
             //followings are normal code template
-            string connectionString = configuration.GetConnectionString("DemoDBConnection");// "";//find it use meta data
+            string connectionString = await connectionService.GetConnection(metaData);// configuration.GetConnectionString("DemoDBConnection");// "";//find it use meta data
             try
             {
                 using (SqlConnection conn = new SqlConnection(connectionString))

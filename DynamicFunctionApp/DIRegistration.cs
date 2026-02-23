@@ -1,4 +1,6 @@
-﻿using DynamicFunctionApp.DemoData;
+﻿using Azure.Identity;
+using Azure.Security.KeyVault.Secrets;
+using DynamicFunctionApp.DemoData;
 using DynamicFunctionApp.Infrastructure;
 using DynamicFunctionApp.MiddleWares;
 using DynamicFunctionApp.Models;
@@ -35,6 +37,15 @@ namespace DynamicFunctionApp
                 options.UseSqlServer(configuration.GetConnectionString("DemoDBConnection")));
 
             services.AddScoped<DemoSeeder>();
+
+            services.AddSingleton(x=> {
+
+                var vaultUrl = new Uri(System.Environment.GetEnvironmentVariable("KeyVaultUrl").ToString()); 
+                return new SecretClient(vaultUrl, new DefaultAzureCredential());
+            });
+
+            services.AddSingleton<IConnectionService, ConnectionService>();
+
 
             return services;
         }
