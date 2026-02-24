@@ -15,6 +15,7 @@ namespace DynamicFunctionApp.Infrastructure
             builder.Property(o => o.Id).ValueGeneratedOnAdd();
 
             builder.Property(b => b.EndPoint).IsRequired().HasMaxLength(256);
+            builder.Property(b => b.Verb).IsRequired().HasMaxLength(32);
             builder.Property(b => b.DataCategory).IsRequired().HasMaxLength(32);
 
             builder.Property(b => b.ConnectionId).HasMaxLength(256);

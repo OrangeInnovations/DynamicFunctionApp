@@ -32,7 +32,7 @@ public class FunctionDynamicGet
 
         string lowerPath = path.ToLower();
 
-        MetaData metaData = _metaService.GetMetaDataByPath(lowerPath);
+        MetaData metaData = _metaService.GetMetaDataByPath(lowerPath, "get");
         if (metaData == null)
         {
             return new NotFoundResult();

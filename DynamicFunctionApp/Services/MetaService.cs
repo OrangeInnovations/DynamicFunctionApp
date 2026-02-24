@@ -17,14 +17,15 @@ namespace DynamicFunctionApp.Services
         {
             this.metaDbContext = metaDbContext;
         }
-        public MetaData GetMetaDataByPath(string path)
+        public MetaData GetMetaDataByPath(string path, string verb)
         {
             if (string.IsNullOrEmpty(path))
             {
                 return null;
             }
 
-            var meta = metaDbContext.MetaDataSet.Include(o => o.ParamterMetaList).FirstOrDefault(c=> c.EndPoint.ToLower() == path.ToLower());
+            var meta = metaDbContext.MetaDataSet.Include(o => o.ParamterMetaList)
+                .FirstOrDefault(c=> c.EndPoint.ToLower() == path.ToLower() && c.Verb.ToLower() == verb.ToLower());
 
             return meta;
         }

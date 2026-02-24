@@ -10,6 +10,7 @@ namespace DynamicFunctionApp.Models
     {
         public  int Id { get; set; }
         public required string EndPoint { get; set; }
+        public string Verb { get; set; } 
         public required string DataCategory { get; set; }
         public string? ConnectionId { get; set; }
         //cosmos use

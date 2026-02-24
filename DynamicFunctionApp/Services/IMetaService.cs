@@ -3,6 +3,6 @@
     using DynamicFunctionApp.Models;
     public interface IMetaService
     {
-        MetaData GetMetaDataByPath(string path);
+        MetaData GetMetaDataByPath(string path, string verb);
     }
 }

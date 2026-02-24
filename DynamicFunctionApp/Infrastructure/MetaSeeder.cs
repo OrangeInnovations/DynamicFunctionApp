@@ -20,6 +20,7 @@ namespace DynamicFunctionApp.Infrastructure
                 {
                     
                     EndPoint = "employees",
+                    Verb ="get",
                     DataCategory = "Sql",
                     ConnectionId = "HRSQLDB",
                     //Query = "SELECT EmpId, Name, Department FROM dbo.Employees WHERE Department = @dept",
@@ -35,6 +36,7 @@ namespace DynamicFunctionApp.Infrastructure
                 {
                     
                     EndPoint = "Depts",
+                    Verb = "get",
                     DataCategory = "Sql",
                     ConnectionId = "HRSQLDB",
                     //Query = "SELECT DeptId, Name FROM dbo.Departments WHERE DeptId = @deptId",
