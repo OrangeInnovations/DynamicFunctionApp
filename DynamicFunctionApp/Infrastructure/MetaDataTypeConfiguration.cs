@@ -24,7 +24,7 @@ namespace DynamicFunctionApp.Infrastructure
             builder.Property(b => b.Query).HasMaxLength(8192);
             builder.Property(b=>b.QueryType).HasMaxLength(32);
 
-            builder.HasIndex(u => u.EndPoint).IsUnique();
+            builder.HasIndex(u => new { u.EndPoint, u.Verb } ).IsUnique();
 
             builder.HasMany(p => p.ParamterMetaList).WithOne(c => c.MetaData).HasForeignKey(c => c.MetaId).HasPrincipalKey(p => p.Id);
         }
