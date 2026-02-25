@@ -9,22 +9,22 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace DynamicFunctionApp;
 
-public class FunctionDynamicPost
+public class FunctionDynamic
 {
-    private readonly ILogger<FunctionDynamicGet> _logger;
+    private readonly ILogger<FunctionDynamic> _logger;
     private readonly IEnumerable<ICategoryDataService> _dataservices;
     private readonly IMetaService _metaService;
 
-    public FunctionDynamicPost(ILogger<FunctionDynamicGet> logger, IEnumerable<ICategoryDataService> dataServices, IMetaService metaService)
+    public FunctionDynamic(ILogger<FunctionDynamic> logger, IEnumerable<ICategoryDataService> dataServices, IMetaService metaService)
     {
         _logger = logger;
         _dataservices = dataServices;
         _metaService = metaService;
     }
 
-    [Function("DynamicPost")]
-    public async Task<IActionResult> DynamicPost(
-    [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "{*path}")] HttpRequest req, string path)
+    [Function("Dynamic")]
+    public async Task<IActionResult> Dynamic(
+    [HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", Route = "{*path}")] HttpRequest req, string path)
     {
         _logger.LogInformation($"Route: {path}");
 
@@ -32,7 +32,7 @@ public class FunctionDynamicPost
 
         string lowerPath = path.ToLower();
 
-        MetaData metaData = _metaService.GetMetaDataByPath(lowerPath, "post");
+        MetaData metaData = _metaService.GetMetaDataByPath(lowerPath, req.Method);
         if (metaData == null)
         {
             return new NotFoundResult();
